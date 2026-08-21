@@ -16,10 +16,24 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import path, include  # Make sure 'include' is added here
 
+def api_root(request):
+    return JsonResponse({
+        'message': 'Inventory Management API is running',
+        'endpoints': {
+            'users': '/api/users/',
+            'items': '/api/items/',
+            'categories': '/api/categories/',
+            'suppliers': '/api/suppliers/',
+            'admin': '/admin/',
+        },
+    })
+
 urlpatterns = [
+    path('', api_root, name='api-root'),
     path('admin/', admin.site.urls),
     path('api/users/', include('users.urls')),
-    path('api/inventory/', include('inventory.urls')),
+    path('api/', include('inventory.urls')), # Removed 'inventory/' subpath
 ]
